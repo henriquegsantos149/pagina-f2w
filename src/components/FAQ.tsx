@@ -1,8 +1,16 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import { useState } from 'react';
 
 const faqs = [
+  {
+    question: "Qual a carga horária da Formação F2W?",
+    answer: "A formação tem 60 horas, em aulas gravadas e 100% online, com 1 ano de acesso ao conteúdo."
+  },
+  {
+    question: "Quanto custa a Formação F2W?",
+    answer: "O investimento é de até 12x de R$ 149,70 ou R$ 1.497,00 à vista, com 1 ano de acesso."
+  },
   {
     question: "Como funciona a modalidade 100% EAD?",
     answer: "O curso é totalmente ministrado de forma online e com aulas gravadas, oferecendo flexibilidade para você estudar nos horários que preferir. Você terá acesso à nossa plataforma virtual de aprendizagem, com vídeos e materiais de apoio."
@@ -49,6 +57,7 @@ export default function FAQ() {
                 className={`shape-leaf bg-white/[0.03] backdrop-blur-sm border transition-all duration-300 ${isOpen ? 'border-[var(--color-brand-primary)] shadow-[0_0_20px_rgba(149,166,23,0.1)]' : 'border-white/5 hover:border-[var(--color-brand-accent)]/30 shadow-lg shadow-black/40'}`}
               >
                 <button 
+                  aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   className="w-full px-6 py-5 flex items-center justify-between text-left group gap-4"
                 >
@@ -64,24 +73,17 @@ export default function FAQ() {
                   </div>
                 </button>
                 
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-6 pt-0">
-                        <div className="h-px w-full bg-white/10 mb-4"></div>
-                        <p className="text-[var(--color-brand-light)]/70 font-secondary leading-relaxed">
-                          {faq.answer}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Always rendered: crawlers and AI bots read the answer without a click */}
+                <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                  <div className="overflow-hidden">
+                  <div className="px-6 pb-6 pt-0">
+                    <div className="h-px w-full bg-white/10 mb-4"></div>
+                    <p className="text-[var(--color-brand-light)]/70 font-secondary leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                  </div>
+                </div>
               </motion.div>
             );
           })}
